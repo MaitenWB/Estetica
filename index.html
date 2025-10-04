@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Repaso de Estética — Platón · Aristóteles · Kant · Hegel · Nietzsche</title>
+<style>
+  :root{
+    --bg:#0b1020; --card:#121833; --ink:#e9ecff; --muted:#b9c0ff;
+    --brand:#6e7bff; --accent:#84ffd3; --bad:#ff6b6b; --ok:#7cf08a;
+    --ring: 0 0 0 3px color-mix(in oklab, var(--brand) 40%, transparent);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;background:radial-gradient(1200px 800px at 80% -10%,#1b2250 0%,transparent 60%),
+                radial-gradient(1200px 800px at -10% 110%,#122049 0%,transparent 60%),var(--bg);
+       color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu;
+  }
+  a{color:var(--accent)}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+  header{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+  .title{font-size:clamp(18px,3vw,28px);font-weight:800;letter-spacing:.2px}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{padding:10px 14px;border-radius:999px;background:#141b3b;border:1px solid #212a55;color:var(--muted);
+       cursor:pointer;transition:.2s ease}
+  .tab[aria-selected="true"], .tab:hover{color:var(--ink);background:linear-gradient(180deg,#18225a,#121940);border-color:#2a3672;box-shadow:var(--ring)}
+  .grid{display:grid;gap:16px}
+  @media(min-width:900px){.grid{grid-template-columns:1.2fr .8fr}}
+  .card{background:linear-gradient(180deg, #151c3f 0%, #0f1530 100%);border:1px solid #24306a;border-radius:18px;padding:18px;box-shadow:0 10px 30px #00000040}
+  .card h2{margin:0 0 8px;font-size:20px}
+  .muted{color:var(--muted)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  button, .btn{appearance:none;border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer;
+               background:linear-gradient(180deg,#2837a8,#203094);color:white;box-shadow:0 3px 0 #101a66}
+  button:hover{filter:brightness(1.07)}
+  button.secondary{background:#17204a;color:var(--muted);box-shadow:0 3px 0 #0b1236;border:1px solid #273066}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #2a3672;padding:6px 10px;border-radius:999px;color:var(--muted);font-size:13px}
+  /* FLASHCARDS */
+  .flashcard{position:relative;min-height:200px;border-radius:16px;background:#0e1533;border:1px solid #26316b;display:grid;place-items:center;padding:20px;perspective:1000px}
+  .card3d{width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s}
+  .flashcard.flipped .card3d{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;display:grid;place-items:center;padding:18px;border-radius:14px;backface-visibility:hidden}
+  .front{background:linear-gradient(180deg,#152056,#0f1637)}
+  .back{background:linear-gradient(180deg,#0f1637,#152056);transform:rotateY(180deg)}
+  .big{font-size:clamp(24px,4.2vw,42px);font-weight:900;text-align:center}
+  .desc{font-size:15px;color:var(--muted);max-width:70ch;text-align:center}
+  /* MC */
+  .mc-q{font-weight:800;margin:0 0 10px}
+  .option{display:block;width:100%;text-align:left;margin:10px 0;padding:12px 14px;border-radius:12px;border:1px solid #2a3672;background:#101743;color:var(--ink);cursor:pointer}
+  .option:hover{border-color:#3a4bbb}
+  .option[data-state="good"]{outline:3px solid #1db95466;box-shadow:0 0 0 3px #1db95433 inset;background:#0f1f33}
+  .option[data-state="bad"]{outline:3px solid #ff6b6b66;box-shadow:0 0 0 3px #ff6b6b33 inset;background:#2a1120}
+  .score{font-weight:800}
+  /* MATCH */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .chip{padding:10px 12px;border-radius:12px;background:#0e1535;border:1px solid #26316b;cursor:pointer}
+  .chip.sel{outline:3px solid #6e7bff66}
+  .chip.ok{border-color:#2d8b57;background:#0f2a1f}
+  .chip.bad{border-color:#8b2d2d;background:#2a0f12}
+  .tiny{font-size:12px;color:var(--muted)}
+  .footer{margin-top:16px;display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--muted)}
+  .kbd{font-family:ui-monospace,SFMono,Menlo,Consolas,monospace;border:1px solid #223067;background:#0b1230;border-radius:6px;padding:2px 6px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">Web de repaso — Estética (Platón · Aristóteles · Kant · Hegel · Nietzsche)</div>
+      <nav class="tabs" role="tablist" aria-label="Modos de estudio">
+        <button class="tab" role="tab" aria-selected="true" data-panel="flash">Flashcards</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="mc">Multiple Choice</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="match">Unir conceptos</button>
+        <button class="tab" role="tab" aria-selected="false" data-panel="resumen">Resumen</button>
+      </nav>
+    </header>
+
+    <section id="flash" class="grid" role="tabpanel" aria-labelledby="tab-flash">
+      <div class="card">
+        <h2>Flashcards</h2>
+        <p class="muted">Tocá la tarjeta para ver concepto / descripción. Usá “Siguiente” para mezclar.</p>
+        <div class="flashcard" id="flashcard">
+          <div class="card3d">
+            <div class="face front">
+              <div>
+                <div class="big" id="fc-front">Autor</div>
+                <p class="desc" id="fc-hint">—</p>
+              </div>
+            </div>
+            <div class="face back">
+              <div>
+                <div class="big" id="fc-back">Concepto</div>
+                <p class="desc" id="fc-desc">—</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="prev">Anterior</button>
+          <button id="next">Siguiente</button>
+          <button class="secondary" id="shuffle">Mezclar</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Atajos</h2>
+        <div class="row">
+          <span class="pill">Girar: <span class="kbd">Espacio</span></span>
+          <span class="pill">Anterior: <span class="kbd">←</span></span>
+          <span class="pill">Siguiente: <span class="kbd">→</span></span>
+          <span class="pill">Mezclar: <span class="kbd">M</span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="mc" class="grid" hidden role="tabpanel" aria-labelledby="tab-mc">
+      <div class="card">
+        <h2>Multiple Choice</h2>
+        <p class="muted">Elegí la respuesta correcta. 10 preguntas por ronda.</p>
+        <div id="mc-box"></div>
+        <div class="footer">
+          <div>Progreso: <span class="score" id="mc-count">0</span>/10 · Puntaje: <span class="score" id="mc-score">0</span></div>
+          <div class="row"><button id="mc-next">Siguiente</button><button class="secondary" id="mc-restart">Reiniciar</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Tip</h2>
+        <p class="muted">Si te confundís, dejá que la app marque la correcta y pasá a la siguiente. El objetivo es fijar, no sufrir 😉</p>
+      </div>
+    </section>
+
+    <section id="match" class="grid" hidden role="tabpanel" aria-labelledby="tab-match">
+      <div class="card">
+        <h2>Unir conceptos con autores</h2>
+        <p class="muted">Tocá un autor y luego un concepto. Aciertos en verde.</p>
+        <div class="cols" id="match-cols" style="margin-top:10px"></div>
+        <div class="footer">
+          <div>Correctas: <span class="score" id="match-ok">0</span>/<span id="match-total">0</span></div>
+          <button id="match-shuffle">Mezclar</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Consejo</h2>
+        <p class="muted">Decilo en voz alta al acertar (tipo “Kant → placer desinteresado”). La memoria auditiva suma puntos gratis.</p>
+      </div>
+    </section>
+
+    <section id="resumen" class="grid" hidden role="tabpanel" aria-labelledby="tab-resumen">
+      <div class="card">
+        <h2>Resumen ultra breve</h2>
+        <ul>
+          <li><strong>Platón:</strong> mímesis degradada, inspiración divina, riesgo político; arte aleja de la verdad.</li>
+          <li><strong>Aristóteles:</strong> mímesis creadora; tragedia → catarsis; arte como techné y paideia.</li>
+          <li><strong>Kant:</strong> juicio estético desinteresado; universalidad sin concepto; finalidad sin fin.</li>
+          <li><strong>Hegel:</strong> arte del espíritu absoluto; formas: simbólica, clásica, romántica; fin del arte.</li>
+          <li><strong>Nietzsche:</strong> apolíneo vs dionisíaco; arte como vitalidad; el arte vale más que la verdad.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Cómo usar esta página</h2>
+        <ol>
+          <li>Pasá por <em>Flashcards</em> hasta que aciertes 8/10 sin mirar.</li>
+          <li>Hacé una ronda de <em>Multiple Choice</em> (10 preguntas).</li>
+          <li>Rematá uniendo <em>Conceptos</em>. Si dudás, volvé a Flashcards.</li>
+        </ol>
+        <p class="tiny">Hecho con ♥ para estudiar sin falopa, pero con estilo.</p>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+// ——————————— Datos ———————————
+const BANK = {
+  autores:[
+    {
+      nombre:"Platón",
+      hint:"Desconfía del arte (mímesis de mímesis). Inspiración divina.",
+      concepto:"Arte = copia degradada; poeta inspirado irracionalmente; riesgo para la polis.",
+      desc:"El arte aleja de la verdad (Ideas). En el Ion, el poeta/rapsoda actúa por inspiración divina, no por techné.",
+      tags:["mímesis degradada","inspiración divina","peligro político"]
+    },
+    {
+      nombre:"Aristóteles",
+      hint:"Mímesis creadora, catarsis, techné.",
+      concepto:"Poética: tragedia produce catarsis; acción (fábula) sobre personajes; arte como techné.",
+      desc:"La mímesis representa lo universal; lo verosímil importa más que lo factual; la tragedia purifica emociones.",
+      tags:["mímesis creadora","catarsis","fábula"]
+    },
+    {
+      nombre:"Kant",
+      hint:"Placer desinteresado; universalidad sin concepto.",
+      concepto:"Juicio estético: desinteresado y universalizable; finalidad sin fin.",
+      desc:"Lo bello surge del libre juego entre imaginación y entendimiento; no depende de utilidad ni moral.",
+      tags:["juicio estético","finalidad sin fin","placer desinteresado"]
+    },
+    {
+      nombre:"Hegel",
+      hint:"Espíritu absoluto; simbólica, clásica, romántica.",
+      concepto:"Arte = verdad sensible del espíritu; fin del arte (pierde centralidad frente a la filosofía).",
+      desc:"Historia del arte: desproporción (simbólica), equilibrio (clásica), interioridad (romántica).",
+      tags:["espíritu absoluto","fin del arte","formas del arte"]
+    },
+    {
+      nombre:"Nietzsche",
+      hint:"Apolíneo vs dionisíaco; arte = vitalidad.",
+      concepto:"Tragedia: tensión Apolo/Dionisio; el arte vale más que la verdad (afirma la vida).",
+      desc:"Crítica al racionalismo y la moral cristiana; el arte consuela y potencia la vida incluso en el sufrimiento.",
+      tags:["apolíneo/dionisíaco","afirmación de la vida","tragedia"]
+    }
+  ]
+};
+
+// Utilidades
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const shuffle = arr => arr.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+
+// ——————————— Tabs ———————————
+$$('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    $$('.tab').forEach(b=>b.setAttribute('aria-selected','false'));
+    btn.setAttribute('aria-selected','true');
+    const id = btn.dataset.panel;
+    $$('section[role="tabpanel"]').forEach(p=>p.hidden = p.id !== id);
+  });
+});
+
+// ——————————— Flashcards ———————————
+let deck = shuffle([...BANK.autores]);
+let idx = 0;
+const root = $('#flashcard');
+
+function renderFC(){
+  const a = deck[idx];
+  $('#fc-front').textContent = a.nombre;
+  $('#fc-hint').textContent = a.hint;
+  $('#fc-back').textContent = a.concepto;
+  $('#fc-desc').textContent = a.desc;
+}
+renderFC();
+
+root.addEventListener('click', ()=> root.classList.toggle('flipped'));
+$('#next').addEventListener('click', ()=>{ idx = (idx+1)%deck.length; root.classList.remove('flipped'); renderFC();});
+$('#prev').addEventListener('click', ()=>{ idx = (idx-1+deck.length)%deck.length; root.classList.remove('flipped'); renderFC();});
+$('#shuffle').addEventListener('click', ()=>{ deck = shuffle(deck); idx=0; root.classList.remove('flipped'); renderFC();});
+
+window.addEventListener('keydown', (e)=>{
+  if(e.code==='Space'){ e.preventDefault(); root.click(); }
+  if(e.key==='ArrowRight') $('#next').click();
+  if(e.key==='ArrowLeft') $('#prev').click();
+  if(e.key.toLowerCase()==='m') $('#shuffle').click();
+});
+
+// ——————————— Multiple Choice ———————————
+const MC_TOTAL = 10;
+let mcQ = [];
+let mcI = 0, mcScore = 0;
+const mcBox = $('#mc-box');
+
+function buildMCBank(){
+  const bank = [];
+  // Tipo A: "¿Cuál autor corresponde a este concepto?"
+  BANK.autores.forEach((a)=>{
+    bank.push({type:'autor-por-concepto', prompt:`¿Quién se asocia con: “${a.tags[0]}”?`, answer:a.nombre});
+    bank.push({type:'autor-por-concepto', prompt:`¿Quién formula la idea: “${a.tags[1]}”?`, answer:a.nombre});
+  });
+  // Tipo B: "¿Qué concepto es de X?"
+  BANK.autores.forEach((a)=>{
+    bank.push({type:'concepto-por-autor', prompt:`¿Cuál de estos pertenece a ${a.nombre}?`, answer:a.tags[0]});
+  });
+  return shuffle(bank);
+}
+
+function mcStart(){
+  mcQ = shuffle(buildMCBank()).slice(0, MC_TOTAL);
+  mcI = 0; mcScore = 0;
+  $('#mc-count').textContent = 0; $('#mc-score').textContent = 0;
+  renderMC();
+}
+
+function renderMC(){
+  const q = mcQ[mcI];
+  if(!q){ mcBox.innerHTML = `<p><strong>¡Ronda completa!</strong> Puntaje final: <span class="score">${mcScore}</span> / ${MC_TOTAL}</p>`; return; }
+  // Opciones
+  let options = [];
+  if(q.type==='autor-por-concepto'){
+    const distractores = shuffle(BANK.autores.filter(a=>a.nombre!==q.answer)).slice(0,3).map(a=>a.nombre);
+    options = shuffle([q.answer, ...distractores]);
+  } else {
+    const a = BANK.autores.find(x=>x.tags.includes(q.answer));
+    const pool = BANK.autores.flatMap(x=>x.tags);
+    const distractores = shuffle(pool.filter(t=>t!==q.answer)).slice(0,3);
+    options = shuffle([q.answer, ...distractores]);
+  }
+  mcBox.innerHTML = `
+    <p class="mc-q">${q.prompt}</p>
+    ${options.map(op=>`<button class="option" data-v="${op}">${op}</button>`).join('')}
+  `;
+  mcBox.querySelectorAll('.option').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const val = btn.dataset.v;
+      const correct = val===q.answer;
+      btn.dataset.state = correct ? 'good' : 'bad';
+      if(correct){ mcScore++; $('#mc-score').textContent = mcScore; }
+      mcBox.querySelectorAll('.option').forEach(b=>{
+        if(b.dataset.v===q.answer) b.dataset.state='good';
+        b.disabled = true;
+      });
+    });
+  });
+  $('#mc-count').textContent = mcI; // muestra actual antes de pasar
+}
+
+$('#mc-next').addEventListener('click',()=>{ if(mcI<MC_TOTAL){ mcI++; renderMC(); } $('#mc-count').textContent = Math.min(mcI, MC_TOTAL); });
+$('#mc-restart').addEventListener('click', mcStart);
+mcStart();
+
+// ——————————— Match (Unir) ———————————
+let mPairs = [];
+let selLeft = null, selRight = null, matchOK = 0;
+
+function buildMatch(){
+  const left = BANK.autores.map(a=>a.nombre);
+  const right = BANK.autores.map(a=>a.tags[0]);
+  mPairs = left.map((n,i)=>({left:n, right:right[i]}));
+}
+function renderMatch(){
+  matchOK = 0; $('#match-ok').textContent = 0; $('#match-total').textContent = mPairs.length;
+  const left = shuffle(mPairs.map(p=>p.left));
+  const right = shuffle(mPairs.map(p=>p.right));
+  const L = left.map(v=>`<div class="chip" data-side="L" data-v="${v}">👤 ${v}</div>`).join('');
+  const R = right.map(v=>`<div class="chip" data-side="R" data-v="${v}">🏷️ ${v}</div>`).join('');
+  $('#match-cols').innerHTML = `<div>${L}</div><div>${R}</div>`;
+  $$('#match-cols .chip').forEach(ch=>{
+    ch.addEventListener('click',()=>{
+      if(ch.classList.contains('ok')) return;
+      ch.classList.toggle('sel');
+      if(ch.dataset.side==='L'){ selLeft = ch.classList.contains('sel') ? ch : null; }
+      else { selRight = ch.classList.contains('sel') ? ch : null; }
+      if(selLeft && selRight){
+        const pair = mPairs.find(p=>p.left===selLeft.dataset.v);
+        const good = pair && pair.right===selRight.dataset.v;
+        if(good){
+          selLeft.classList.remove('sel'); selRight.classList.remove('sel');
+          selLeft.classList.add('ok'); selRight.classList.add('ok');
+          matchOK++; $('#match-ok').textContent = matchOK;
+        } else {
+          selLeft.classList.add('bad'); selRight.classList.add('bad');
+          setTimeout(()=>{ selLeft.classList.remove('sel','bad'); selRight.classList.remove('sel','bad'); }, 500);
+        }
+        selLeft = selRight = null;
+      }
+    });
+  });
+}
+
+$('#match-shuffle').addEventListener('click', ()=>{ renderMatch(); });
+buildMatch(); renderMatch();
+
+</script>
+</body>
+</html>
